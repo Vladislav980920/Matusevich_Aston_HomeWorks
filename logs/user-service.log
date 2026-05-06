@@ -733,3 +733,387 @@ Caused by: java.lang.IllegalArgumentException: Invalid email format
 2026-04-14 21:54:51.590 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Found 3 adult users out of 3
 2026-04-14 21:55:21.937 [Thread-0] INFO  by.matusevich.user_service.Application - Shutting down application...
 2026-04-14 21:55:21.940 [Thread-0] INFO  by.matusevich.user_service.config.HibernateUtil - Closing Hibernate SessionFactory...
+2026-04-26 15:56:19.711 [main] INFO  by.matusevich.user_service.config.HibernateUtil - Initializing Hibernate SessionFactory...
+2026-04-26 15:56:19.866 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 5.6.15.Final
+2026-04-26 15:56:20.633 [main] INFO  org.hibernate.annotations.common.Version - HCANN000001: Hibernate Commons Annotations {5.1.2.Final}
+2026-04-26 15:56:20.852 [main] WARN  org.hibernate.orm.connections.pooling - HHH10001002: Using Hibernate built-in connection pool (not for production use!)
+2026-04-26 15:56:20.860 [main] INFO  org.hibernate.orm.connections.pooling - HHH10001005: using driver [org.postgresql.Driver] at URL [jdbc:postgresql://localhost:5432/User_Service]
+2026-04-26 15:56:20.861 [main] INFO  org.hibernate.orm.connections.pooling - HHH10001001: Connection properties: {password=****, release_mode=after_transaction, user=postgres}
+2026-04-26 15:56:20.861 [main] INFO  org.hibernate.orm.connections.pooling - HHH10001003: Autocommit mode: false
+2026-04-26 15:56:20.867 [main] INFO  org.hibernate.engine.jdbc.connections.internal.DriverManagerConnectionProviderImpl - HHH000115: Hibernate connection pool size: 10 (min=1)
+2026-04-26 15:56:21.186 [main] INFO  org.hibernate.dialect.Dialect - HHH000400: Using dialect: org.hibernate.dialect.PostgreSQL10Dialect
+2026-04-26 15:56:21.449 [main] WARN  org.hibernate.orm.deprecation - HHH90000023: Encountered use of deprecated Connection handling settings [hibernate.connection.acquisition_mode]or [hibernate.connection.release_mode]; use [hibernate.connection.handling_mode] instead
+2026-04-26 15:56:21.951 [main] INFO  org.hibernate.orm.connections.access - HHH10001501: Connection obtained from JdbcConnectionAccess [org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator$ConnectionProviderJdbcConnectionAccess@3f1bde96] for (non-JTA) DDL execution was not in auto-commit mode; the Connection 'local transaction' will be committed and the Connection will be set into auto-commit mode.
+2026-04-26 15:56:22.009 [main] INFO  by.matusevich.user_service.config.HibernateUtil - Hibernate SessionFactory created successfully
+2026-04-26 15:56:22.009 [main] INFO  by.matusevich.user_service.config.HibernateUtil - Closing Hibernate SessionFactory...
+2026-04-26 15:56:22.009 [main] INFO  org.hibernate.orm.connections.pooling - HHH10001008: Cleaning up connection pool [jdbc:postgresql://localhost:5432/User_Service]
+2026-04-26 15:56:22.010 [main] INFO  by.matusevich.user_service.config.HibernateUtil - Hibernate SessionFactory closed
+2026-04-26 15:56:22.973 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Retrieved 2 users
+2026-04-26 15:56:23.023 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Updating user with ID: 1
+2026-04-26 15:56:23.026 [main] ERROR by.matusevich.user_service.service.UserServiceImpl - Failed to update user: User with ID 1 does not exist
+2026-04-26 15:56:23.052 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Retrieved 3 users
+2026-04-26 15:56:23.053 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Found 2 adult users out of 3
+2026-04-26 15:56:23.062 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Creating new user: test@example.com
+2026-04-26 15:56:23.063 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - User created successfully with ID: 1
+2026-04-26 15:56:23.096 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Deleting user with ID: 1
+2026-04-26 15:56:23.096 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - User deleted successfully: 1
+2026-04-26 15:56:23.119 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Updating user with ID: 1
+2026-04-26 15:56:23.120 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - User updated successfully: 1
+2026-04-26 15:56:23.127 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Creating new user: test@example.com
+2026-04-26 15:56:23.128 [main] ERROR by.matusevich.user_service.service.UserServiceImpl - Failed to create user: Email test@example.com is already registered
+2026-04-26 15:56:23.134 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Deleting user with ID: 1
+2026-04-26 15:56:23.135 [main] WARN  by.matusevich.user_service.service.UserServiceImpl - User not found for deletion: 1
+2026-04-26 15:56:23.148 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Retrieved 3 users
+2026-04-26 15:56:23.152 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Average age: 30.0
+2026-04-26 19:29:47.264 [main] INFO  by.matusevich.user_service.config.HibernateUtil - Initializing Hibernate SessionFactory...
+2026-04-26 19:29:47.389 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 5.6.15.Final
+2026-04-26 19:29:48.021 [main] INFO  org.hibernate.annotations.common.Version - HCANN000001: Hibernate Commons Annotations {5.1.2.Final}
+2026-04-26 19:29:48.156 [main] WARN  org.hibernate.orm.connections.pooling - HHH10001002: Using Hibernate built-in connection pool (not for production use!)
+2026-04-26 19:29:48.162 [main] INFO  org.hibernate.orm.connections.pooling - HHH10001005: using driver [org.postgresql.Driver] at URL [jdbc:postgresql://localhost:5432/User_Service]
+2026-04-26 19:29:48.162 [main] INFO  org.hibernate.orm.connections.pooling - HHH10001001: Connection properties: {password=****, release_mode=after_transaction, user=postgres}
+2026-04-26 19:29:48.162 [main] INFO  org.hibernate.orm.connections.pooling - HHH10001003: Autocommit mode: false
+2026-04-26 19:29:48.166 [main] INFO  org.hibernate.engine.jdbc.connections.internal.DriverManagerConnectionProviderImpl - HHH000115: Hibernate connection pool size: 10 (min=1)
+2026-04-26 19:29:48.542 [main] INFO  org.hibernate.dialect.Dialect - HHH000400: Using dialect: org.hibernate.dialect.PostgreSQL10Dialect
+2026-04-26 19:29:48.750 [main] WARN  org.hibernate.orm.deprecation - HHH90000023: Encountered use of deprecated Connection handling settings [hibernate.connection.acquisition_mode]or [hibernate.connection.release_mode]; use [hibernate.connection.handling_mode] instead
+2026-04-26 19:29:49.344 [main] INFO  org.hibernate.orm.connections.access - HHH10001501: Connection obtained from JdbcConnectionAccess [org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator$ConnectionProviderJdbcConnectionAccess@18fb5226] for (non-JTA) DDL execution was not in auto-commit mode; the Connection 'local transaction' will be committed and the Connection will be set into auto-commit mode.
+2026-04-26 19:29:49.419 [main] INFO  by.matusevich.user_service.config.HibernateUtil - Hibernate SessionFactory created successfully
+2026-04-26 19:29:49.419 [main] INFO  by.matusevich.user_service.config.HibernateUtil - Closing Hibernate SessionFactory...
+2026-04-26 19:29:49.420 [main] INFO  org.hibernate.orm.connections.pooling - HHH10001008: Cleaning up connection pool [jdbc:postgresql://localhost:5432/User_Service]
+2026-04-26 19:29:49.421 [main] INFO  by.matusevich.user_service.config.HibernateUtil - Hibernate SessionFactory closed
+2026-04-26 19:31:39.655 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Retrieved 2 users
+2026-04-26 19:31:39.692 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Updating user with ID: 1
+2026-04-26 19:31:39.696 [main] ERROR by.matusevich.user_service.service.UserServiceImpl - Failed to update user: User with ID 1 does not exist
+2026-04-26 19:31:39.715 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Retrieved 3 users
+2026-04-26 19:31:39.716 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Found 2 adult users out of 3
+2026-04-26 19:31:39.726 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Creating new user: test@example.com
+2026-04-26 19:31:39.727 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - User created successfully with ID: 1
+2026-04-26 19:31:39.755 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Deleting user with ID: 1
+2026-04-26 19:31:39.756 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - User deleted successfully: 1
+2026-04-26 19:31:39.774 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Updating user with ID: 1
+2026-04-26 19:31:39.774 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - User updated successfully: 1
+2026-04-26 19:31:39.779 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Creating new user: test@example.com
+2026-04-26 19:31:39.780 [main] ERROR by.matusevich.user_service.service.UserServiceImpl - Failed to create user: Email test@example.com is already registered
+2026-04-26 19:31:39.784 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Deleting user with ID: 1
+2026-04-26 19:31:39.785 [main] WARN  by.matusevich.user_service.service.UserServiceImpl - User not found for deletion: 1
+2026-04-26 19:31:39.793 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Retrieved 3 users
+2026-04-26 19:31:39.796 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Average age: 30.0
+2026-04-26 19:49:34.589 [main] INFO  by.matusevich.user_service.config.HibernateUtil - Initializing Hibernate SessionFactory...
+2026-04-26 19:49:34.686 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 5.6.15.Final
+2026-04-26 19:49:35.342 [main] INFO  org.hibernate.annotations.common.Version - HCANN000001: Hibernate Commons Annotations {5.1.2.Final}
+2026-04-26 19:49:35.496 [main] WARN  org.hibernate.orm.connections.pooling - HHH10001002: Using Hibernate built-in connection pool (not for production use!)
+2026-04-26 19:49:35.502 [main] INFO  org.hibernate.orm.connections.pooling - HHH10001005: using driver [org.postgresql.Driver] at URL [jdbc:postgresql://localhost:5432/User_Service]
+2026-04-26 19:49:35.503 [main] INFO  org.hibernate.orm.connections.pooling - HHH10001001: Connection properties: {password=****, release_mode=after_transaction, user=postgres}
+2026-04-26 19:49:35.503 [main] INFO  org.hibernate.orm.connections.pooling - HHH10001003: Autocommit mode: false
+2026-04-26 19:49:35.507 [main] INFO  org.hibernate.engine.jdbc.connections.internal.DriverManagerConnectionProviderImpl - HHH000115: Hibernate connection pool size: 10 (min=1)
+2026-04-26 19:49:35.913 [main] INFO  org.hibernate.dialect.Dialect - HHH000400: Using dialect: org.hibernate.dialect.PostgreSQL10Dialect
+2026-04-26 19:49:36.138 [main] WARN  org.hibernate.orm.deprecation - HHH90000023: Encountered use of deprecated Connection handling settings [hibernate.connection.acquisition_mode]or [hibernate.connection.release_mode]; use [hibernate.connection.handling_mode] instead
+2026-04-26 19:49:36.687 [main] INFO  org.hibernate.orm.connections.access - HHH10001501: Connection obtained from JdbcConnectionAccess [org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator$ConnectionProviderJdbcConnectionAccess@5d4b0fac] for (non-JTA) DDL execution was not in auto-commit mode; the Connection 'local transaction' will be committed and the Connection will be set into auto-commit mode.
+2026-04-26 19:49:36.789 [main] INFO  by.matusevich.user_service.config.HibernateUtil - Hibernate SessionFactory created successfully
+2026-04-26 19:49:36.789 [main] INFO  by.matusevich.user_service.config.HibernateUtil - Closing Hibernate SessionFactory...
+2026-04-26 19:49:36.790 [main] INFO  org.hibernate.orm.connections.pooling - HHH10001008: Cleaning up connection pool [jdbc:postgresql://localhost:5432/User_Service]
+2026-04-26 19:49:36.790 [main] INFO  by.matusevich.user_service.config.HibernateUtil - Hibernate SessionFactory closed
+2026-04-26 19:49:37.557 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Retrieved 2 users
+2026-04-26 19:49:37.600 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Updating user with ID: 1
+2026-04-26 19:49:37.603 [main] ERROR by.matusevich.user_service.service.UserServiceImpl - Failed to update user: User with ID 1 does not exist
+2026-04-26 19:49:37.625 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Retrieved 3 users
+2026-04-26 19:49:37.625 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Found 2 adult users out of 3
+2026-04-26 19:49:37.632 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Creating new user: test@example.com
+2026-04-26 19:49:37.633 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - User created successfully with ID: 1
+2026-04-26 19:49:37.662 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Deleting user with ID: 1
+2026-04-26 19:49:37.663 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - User deleted successfully: 1
+2026-04-26 19:49:37.687 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Updating user with ID: 1
+2026-04-26 19:49:37.688 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - User updated successfully: 1
+2026-04-26 19:49:37.695 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Creating new user: test@example.com
+2026-04-26 19:49:37.696 [main] ERROR by.matusevich.user_service.service.UserServiceImpl - Failed to create user: Email test@example.com is already registered
+2026-04-26 19:49:37.703 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Deleting user with ID: 1
+2026-04-26 19:49:37.704 [main] WARN  by.matusevich.user_service.service.UserServiceImpl - User not found for deletion: 1
+2026-04-26 19:49:37.713 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Retrieved 3 users
+2026-04-26 19:49:37.717 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Average age: 30.0
+2026-04-26 19:59:33.146 [main] INFO  by.matusevich.user_service.config.HibernateUtil - Initializing Hibernate SessionFactory...
+2026-04-26 19:59:33.238 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 5.6.15.Final
+2026-04-26 19:59:33.794 [main] INFO  org.hibernate.annotations.common.Version - HCANN000001: Hibernate Commons Annotations {5.1.2.Final}
+2026-04-26 19:59:33.926 [main] WARN  org.hibernate.orm.connections.pooling - HHH10001002: Using Hibernate built-in connection pool (not for production use!)
+2026-04-26 19:59:33.932 [main] INFO  org.hibernate.orm.connections.pooling - HHH10001005: using driver [org.postgresql.Driver] at URL [jdbc:postgresql://localhost:5432/User_Service]
+2026-04-26 19:59:33.933 [main] INFO  org.hibernate.orm.connections.pooling - HHH10001001: Connection properties: {password=****, release_mode=after_transaction, user=postgres}
+2026-04-26 19:59:33.933 [main] INFO  org.hibernate.orm.connections.pooling - HHH10001003: Autocommit mode: false
+2026-04-26 19:59:33.938 [main] INFO  org.hibernate.engine.jdbc.connections.internal.DriverManagerConnectionProviderImpl - HHH000115: Hibernate connection pool size: 10 (min=1)
+2026-04-26 19:59:34.324 [main] INFO  org.hibernate.dialect.Dialect - HHH000400: Using dialect: org.hibernate.dialect.PostgreSQL10Dialect
+2026-04-26 19:59:34.495 [main] WARN  org.hibernate.orm.deprecation - HHH90000023: Encountered use of deprecated Connection handling settings [hibernate.connection.acquisition_mode]or [hibernate.connection.release_mode]; use [hibernate.connection.handling_mode] instead
+2026-04-26 19:59:35.024 [main] INFO  org.hibernate.orm.connections.access - HHH10001501: Connection obtained from JdbcConnectionAccess [org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator$ConnectionProviderJdbcConnectionAccess@55c14260] for (non-JTA) DDL execution was not in auto-commit mode; the Connection 'local transaction' will be committed and the Connection will be set into auto-commit mode.
+2026-04-26 19:59:35.108 [main] INFO  by.matusevich.user_service.config.HibernateUtil - Hibernate SessionFactory created successfully
+2026-04-26 19:59:35.108 [main] INFO  by.matusevich.user_service.config.HibernateUtil - Closing Hibernate SessionFactory...
+2026-04-26 19:59:35.108 [main] INFO  org.hibernate.orm.connections.pooling - HHH10001008: Cleaning up connection pool [jdbc:postgresql://localhost:5432/User_Service]
+2026-04-26 19:59:35.109 [main] INFO  by.matusevich.user_service.config.HibernateUtil - Hibernate SessionFactory closed
+2026-04-26 19:59:35.869 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Retrieved 2 users
+2026-04-26 19:59:35.907 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Updating user with ID: 1
+2026-04-26 19:59:35.909 [main] ERROR by.matusevich.user_service.service.UserServiceImpl - Failed to update user: User with ID 1 does not exist
+2026-04-26 19:59:35.929 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Retrieved 3 users
+2026-04-26 19:59:35.930 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Found 2 adult users out of 3
+2026-04-26 19:59:35.936 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Creating new user: test@example.com
+2026-04-26 19:59:35.937 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - User created successfully with ID: 1
+2026-04-26 19:59:35.960 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Deleting user with ID: 1
+2026-04-26 19:59:35.961 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - User deleted successfully: 1
+2026-04-26 19:59:35.978 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Updating user with ID: 1
+2026-04-26 19:59:35.979 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - User updated successfully: 1
+2026-04-26 19:59:35.985 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Creating new user: test@example.com
+2026-04-26 19:59:35.986 [main] ERROR by.matusevich.user_service.service.UserServiceImpl - Failed to create user: Email test@example.com is already registered
+2026-04-26 19:59:35.991 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Deleting user with ID: 1
+2026-04-26 19:59:35.991 [main] WARN  by.matusevich.user_service.service.UserServiceImpl - User not found for deletion: 1
+2026-04-26 19:59:36.002 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Retrieved 3 users
+2026-04-26 19:59:36.006 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Average age: 30.0
+2026-04-26 20:00:29.315 [main] INFO  by.matusevich.user_service.config.HibernateUtil - Initializing Hibernate SessionFactory...
+2026-04-26 20:00:29.394 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 5.6.15.Final
+2026-04-26 20:00:29.974 [main] INFO  org.hibernate.annotations.common.Version - HCANN000001: Hibernate Commons Annotations {5.1.2.Final}
+2026-04-26 20:00:30.131 [main] WARN  org.hibernate.orm.connections.pooling - HHH10001002: Using Hibernate built-in connection pool (not for production use!)
+2026-04-26 20:00:30.140 [main] INFO  org.hibernate.orm.connections.pooling - HHH10001005: using driver [org.postgresql.Driver] at URL [jdbc:postgresql://localhost:5432/User_Service]
+2026-04-26 20:00:30.141 [main] INFO  org.hibernate.orm.connections.pooling - HHH10001001: Connection properties: {password=****, release_mode=after_transaction, user=postgres}
+2026-04-26 20:00:30.141 [main] INFO  org.hibernate.orm.connections.pooling - HHH10001003: Autocommit mode: false
+2026-04-26 20:00:30.146 [main] INFO  org.hibernate.engine.jdbc.connections.internal.DriverManagerConnectionProviderImpl - HHH000115: Hibernate connection pool size: 10 (min=1)
+2026-04-26 20:00:30.514 [main] INFO  org.hibernate.dialect.Dialect - HHH000400: Using dialect: org.hibernate.dialect.PostgreSQL10Dialect
+2026-04-26 20:00:30.683 [main] WARN  org.hibernate.orm.deprecation - HHH90000023: Encountered use of deprecated Connection handling settings [hibernate.connection.acquisition_mode]or [hibernate.connection.release_mode]; use [hibernate.connection.handling_mode] instead
+2026-04-26 20:00:31.156 [main] INFO  org.hibernate.orm.connections.access - HHH10001501: Connection obtained from JdbcConnectionAccess [org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator$ConnectionProviderJdbcConnectionAccess@6a64be00] for (non-JTA) DDL execution was not in auto-commit mode; the Connection 'local transaction' will be committed and the Connection will be set into auto-commit mode.
+2026-04-26 20:00:31.199 [main] INFO  by.matusevich.user_service.config.HibernateUtil - Hibernate SessionFactory created successfully
+2026-04-26 20:00:31.199 [main] INFO  by.matusevich.user_service.config.HibernateUtil - Closing Hibernate SessionFactory...
+2026-04-26 20:00:31.199 [main] INFO  org.hibernate.orm.connections.pooling - HHH10001008: Cleaning up connection pool [jdbc:postgresql://localhost:5432/User_Service]
+2026-04-26 20:00:31.200 [main] INFO  by.matusevich.user_service.config.HibernateUtil - Hibernate SessionFactory closed
+2026-04-26 20:02:32.690 [main] INFO  by.matusevich.user_service.config.HibernateUtil - Initializing Hibernate SessionFactory...
+2026-04-26 20:02:32.760 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 5.6.15.Final
+2026-04-26 20:02:33.329 [main] INFO  org.hibernate.annotations.common.Version - HCANN000001: Hibernate Commons Annotations {5.1.2.Final}
+2026-04-26 20:02:33.483 [main] WARN  org.hibernate.orm.connections.pooling - HHH10001002: Using Hibernate built-in connection pool (not for production use!)
+2026-04-26 20:02:33.490 [main] INFO  org.hibernate.orm.connections.pooling - HHH10001005: using driver [org.postgresql.Driver] at URL [jdbc:postgresql://localhost:5432/User_Service]
+2026-04-26 20:02:33.491 [main] INFO  org.hibernate.orm.connections.pooling - HHH10001001: Connection properties: {password=****, release_mode=after_transaction, user=postgres}
+2026-04-26 20:02:33.491 [main] INFO  org.hibernate.orm.connections.pooling - HHH10001003: Autocommit mode: false
+2026-04-26 20:02:33.496 [main] INFO  org.hibernate.engine.jdbc.connections.internal.DriverManagerConnectionProviderImpl - HHH000115: Hibernate connection pool size: 10 (min=1)
+2026-04-26 20:02:33.763 [main] INFO  org.hibernate.dialect.Dialect - HHH000400: Using dialect: org.hibernate.dialect.PostgreSQL10Dialect
+2026-04-26 20:02:34.009 [main] WARN  org.hibernate.orm.deprecation - HHH90000023: Encountered use of deprecated Connection handling settings [hibernate.connection.acquisition_mode]or [hibernate.connection.release_mode]; use [hibernate.connection.handling_mode] instead
+2026-04-26 20:02:34.555 [main] INFO  org.hibernate.orm.connections.access - HHH10001501: Connection obtained from JdbcConnectionAccess [org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator$ConnectionProviderJdbcConnectionAccess@1d033ae1] for (non-JTA) DDL execution was not in auto-commit mode; the Connection 'local transaction' will be committed and the Connection will be set into auto-commit mode.
+2026-04-26 20:02:34.598 [main] INFO  by.matusevich.user_service.config.HibernateUtil - Hibernate SessionFactory created successfully
+2026-04-26 20:02:34.598 [main] INFO  by.matusevich.user_service.config.HibernateUtil - Closing Hibernate SessionFactory...
+2026-04-26 20:02:34.599 [main] INFO  org.hibernate.orm.connections.pooling - HHH10001008: Cleaning up connection pool [jdbc:postgresql://localhost:5432/User_Service]
+2026-04-26 20:02:34.599 [main] INFO  by.matusevich.user_service.config.HibernateUtil - Hibernate SessionFactory closed
+2026-04-26 20:02:35.332 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Retrieved 2 users
+2026-04-26 20:02:35.366 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Updating user with ID: 1
+2026-04-26 20:02:35.368 [main] ERROR by.matusevich.user_service.service.UserServiceImpl - Failed to update user: User with ID 1 does not exist
+2026-04-26 20:02:35.384 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Retrieved 3 users
+2026-04-26 20:02:35.385 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Found 2 adult users out of 3
+2026-04-26 20:02:35.392 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Creating new user: test@example.com
+2026-04-26 20:02:35.393 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - User created successfully with ID: 1
+2026-04-26 20:02:35.416 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Deleting user with ID: 1
+2026-04-26 20:02:35.416 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - User deleted successfully: 1
+2026-04-26 20:02:35.435 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Updating user with ID: 1
+2026-04-26 20:02:35.436 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - User updated successfully: 1
+2026-04-26 20:02:35.442 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Creating new user: test@example.com
+2026-04-26 20:02:35.443 [main] ERROR by.matusevich.user_service.service.UserServiceImpl - Failed to create user: Email test@example.com is already registered
+2026-04-26 20:02:35.449 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Deleting user with ID: 1
+2026-04-26 20:02:35.450 [main] WARN  by.matusevich.user_service.service.UserServiceImpl - User not found for deletion: 1
+2026-04-26 20:02:35.461 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Retrieved 3 users
+2026-04-26 20:02:35.464 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Average age: 30.0
+2026-04-26 20:04:34.536 [main] INFO  by.matusevich.user_service.config.HibernateUtil - Initializing Hibernate SessionFactory...
+2026-04-26 20:04:34.627 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 5.6.15.Final
+2026-04-26 20:04:35.150 [main] INFO  org.hibernate.annotations.common.Version - HCANN000001: Hibernate Commons Annotations {5.1.2.Final}
+2026-04-26 20:04:35.323 [main] WARN  org.hibernate.orm.connections.pooling - HHH10001002: Using Hibernate built-in connection pool (not for production use!)
+2026-04-26 20:04:35.330 [main] INFO  org.hibernate.orm.connections.pooling - HHH10001005: using driver [org.postgresql.Driver] at URL [jdbc:postgresql://localhost:5432/User_Service]
+2026-04-26 20:04:35.331 [main] INFO  org.hibernate.orm.connections.pooling - HHH10001001: Connection properties: {password=****, release_mode=after_transaction, user=postgres}
+2026-04-26 20:04:35.331 [main] INFO  org.hibernate.orm.connections.pooling - HHH10001003: Autocommit mode: false
+2026-04-26 20:04:35.336 [main] INFO  org.hibernate.engine.jdbc.connections.internal.DriverManagerConnectionProviderImpl - HHH000115: Hibernate connection pool size: 10 (min=1)
+2026-04-26 20:04:35.710 [main] INFO  org.hibernate.dialect.Dialect - HHH000400: Using dialect: org.hibernate.dialect.PostgreSQL10Dialect
+2026-04-26 20:04:35.956 [main] WARN  org.hibernate.orm.deprecation - HHH90000023: Encountered use of deprecated Connection handling settings [hibernate.connection.acquisition_mode]or [hibernate.connection.release_mode]; use [hibernate.connection.handling_mode] instead
+2026-04-26 20:04:36.481 [main] INFO  org.hibernate.orm.connections.access - HHH10001501: Connection obtained from JdbcConnectionAccess [org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator$ConnectionProviderJdbcConnectionAccess@4faaf13a] for (non-JTA) DDL execution was not in auto-commit mode; the Connection 'local transaction' will be committed and the Connection will be set into auto-commit mode.
+2026-04-26 20:04:36.525 [main] INFO  by.matusevich.user_service.config.HibernateUtil - Hibernate SessionFactory created successfully
+2026-04-26 20:04:36.525 [main] INFO  by.matusevich.user_service.config.HibernateUtil - Closing Hibernate SessionFactory...
+2026-04-26 20:04:36.526 [main] INFO  org.hibernate.orm.connections.pooling - HHH10001008: Cleaning up connection pool [jdbc:postgresql://localhost:5432/User_Service]
+2026-04-26 20:04:36.526 [main] INFO  by.matusevich.user_service.config.HibernateUtil - Hibernate SessionFactory closed
+2026-04-26 20:04:37.246 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Retrieved 2 users
+2026-04-26 20:04:37.286 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Updating user with ID: 1
+2026-04-26 20:04:37.290 [main] ERROR by.matusevich.user_service.service.UserServiceImpl - Failed to update user: User with ID 1 does not exist
+2026-04-26 20:04:37.311 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Retrieved 3 users
+2026-04-26 20:04:37.312 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Found 2 adult users out of 3
+2026-04-26 20:04:37.318 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Creating new user: test@example.com
+2026-04-26 20:04:37.318 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - User created successfully with ID: 1
+2026-04-26 20:04:37.349 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Deleting user with ID: 1
+2026-04-26 20:04:37.349 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - User deleted successfully: 1
+2026-04-26 20:04:37.370 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Updating user with ID: 1
+2026-04-26 20:04:37.371 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - User updated successfully: 1
+2026-04-26 20:04:37.376 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Creating new user: test@example.com
+2026-04-26 20:04:37.379 [main] ERROR by.matusevich.user_service.service.UserServiceImpl - Failed to create user: Email test@example.com is already registered
+2026-04-26 20:04:37.385 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Deleting user with ID: 1
+2026-04-26 20:04:37.386 [main] WARN  by.matusevich.user_service.service.UserServiceImpl - User not found for deletion: 1
+2026-04-26 20:04:37.399 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Retrieved 3 users
+2026-04-26 20:04:37.403 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Average age: 30.0
+2026-04-26 20:05:47.583 [main] INFO  by.matusevich.user_service.config.HibernateUtil - Initializing Hibernate SessionFactory...
+2026-04-26 20:05:47.672 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 5.6.15.Final
+2026-04-26 20:05:48.236 [main] INFO  org.hibernate.annotations.common.Version - HCANN000001: Hibernate Commons Annotations {5.1.2.Final}
+2026-04-26 20:05:48.375 [main] WARN  org.hibernate.orm.connections.pooling - HHH10001002: Using Hibernate built-in connection pool (not for production use!)
+2026-04-26 20:05:48.382 [main] INFO  org.hibernate.orm.connections.pooling - HHH10001005: using driver [org.postgresql.Driver] at URL [jdbc:postgresql://localhost:5432/User_Service]
+2026-04-26 20:05:48.382 [main] INFO  org.hibernate.orm.connections.pooling - HHH10001001: Connection properties: {password=****, release_mode=after_transaction, user=postgres}
+2026-04-26 20:05:48.382 [main] INFO  org.hibernate.orm.connections.pooling - HHH10001003: Autocommit mode: false
+2026-04-26 20:05:48.386 [main] INFO  org.hibernate.engine.jdbc.connections.internal.DriverManagerConnectionProviderImpl - HHH000115: Hibernate connection pool size: 10 (min=1)
+2026-04-26 20:05:48.612 [main] INFO  org.hibernate.dialect.Dialect - HHH000400: Using dialect: org.hibernate.dialect.PostgreSQL10Dialect
+2026-04-26 20:05:48.853 [main] WARN  org.hibernate.orm.deprecation - HHH90000023: Encountered use of deprecated Connection handling settings [hibernate.connection.acquisition_mode]or [hibernate.connection.release_mode]; use [hibernate.connection.handling_mode] instead
+2026-04-26 20:05:49.335 [main] INFO  org.hibernate.orm.connections.access - HHH10001501: Connection obtained from JdbcConnectionAccess [org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator$ConnectionProviderJdbcConnectionAccess@2c238bbf] for (non-JTA) DDL execution was not in auto-commit mode; the Connection 'local transaction' will be committed and the Connection will be set into auto-commit mode.
+2026-04-26 20:05:49.377 [main] INFO  by.matusevich.user_service.config.HibernateUtil - Hibernate SessionFactory created successfully
+2026-04-26 20:05:49.377 [main] INFO  by.matusevich.user_service.config.HibernateUtil - Closing Hibernate SessionFactory...
+2026-04-26 20:05:49.377 [main] INFO  org.hibernate.orm.connections.pooling - HHH10001008: Cleaning up connection pool [jdbc:postgresql://localhost:5432/User_Service]
+2026-04-26 20:05:49.378 [main] INFO  by.matusevich.user_service.config.HibernateUtil - Hibernate SessionFactory closed
+2026-04-26 20:21:03.560 [main] INFO  by.matusevich.user_service.config.HibernateUtil - Initializing Hibernate SessionFactory...
+2026-04-26 20:21:03.641 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 5.6.15.Final
+2026-04-26 20:21:04.306 [main] INFO  org.hibernate.annotations.common.Version - HCANN000001: Hibernate Commons Annotations {5.1.2.Final}
+2026-04-26 20:21:04.499 [main] WARN  org.hibernate.orm.connections.pooling - HHH10001002: Using Hibernate built-in connection pool (not for production use!)
+2026-04-26 20:21:04.508 [main] INFO  org.hibernate.orm.connections.pooling - HHH10001005: using driver [org.postgresql.Driver] at URL [jdbc:postgresql://localhost:5432/User_Service]
+2026-04-26 20:21:04.509 [main] INFO  org.hibernate.orm.connections.pooling - HHH10001001: Connection properties: {password=****, release_mode=after_transaction, user=postgres}
+2026-04-26 20:21:04.509 [main] INFO  org.hibernate.orm.connections.pooling - HHH10001003: Autocommit mode: false
+2026-04-26 20:21:04.514 [main] INFO  org.hibernate.engine.jdbc.connections.internal.DriverManagerConnectionProviderImpl - HHH000115: Hibernate connection pool size: 10 (min=1)
+2026-04-26 20:21:04.922 [main] INFO  org.hibernate.dialect.Dialect - HHH000400: Using dialect: org.hibernate.dialect.PostgreSQL10Dialect
+2026-04-26 20:21:05.162 [main] WARN  org.hibernate.orm.deprecation - HHH90000023: Encountered use of deprecated Connection handling settings [hibernate.connection.acquisition_mode]or [hibernate.connection.release_mode]; use [hibernate.connection.handling_mode] instead
+2026-04-26 20:21:05.740 [main] INFO  org.hibernate.orm.connections.access - HHH10001501: Connection obtained from JdbcConnectionAccess [org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator$ConnectionProviderJdbcConnectionAccess@58bbe78f] for (non-JTA) DDL execution was not in auto-commit mode; the Connection 'local transaction' will be committed and the Connection will be set into auto-commit mode.
+2026-04-26 20:21:05.865 [main] INFO  by.matusevich.user_service.config.HibernateUtil - Hibernate SessionFactory created successfully
+2026-04-26 20:21:05.865 [main] INFO  by.matusevich.user_service.config.HibernateUtil - Closing Hibernate SessionFactory...
+2026-04-26 20:21:05.865 [main] INFO  org.hibernate.orm.connections.pooling - HHH10001008: Cleaning up connection pool [jdbc:postgresql://localhost:5432/User_Service]
+2026-04-26 20:21:05.866 [main] INFO  by.matusevich.user_service.config.HibernateUtil - Hibernate SessionFactory closed
+2026-04-26 20:21:06.636 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Retrieved 2 users
+2026-04-26 20:21:06.680 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Updating user with ID: 1
+2026-04-26 20:21:06.682 [main] ERROR by.matusevich.user_service.service.UserServiceImpl - Failed to update user: User with ID 1 does not exist
+2026-04-26 20:21:06.703 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Retrieved 3 users
+2026-04-26 20:21:06.704 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Found 2 adult users out of 3
+2026-04-26 20:21:06.712 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Creating new user: test@example.com
+2026-04-26 20:21:06.712 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - User created successfully with ID: 1
+2026-04-26 20:21:06.735 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Deleting user with ID: 1
+2026-04-26 20:21:06.736 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - User deleted successfully: 1
+2026-04-26 20:21:06.756 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Updating user with ID: 1
+2026-04-26 20:21:06.757 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - User updated successfully: 1
+2026-04-26 20:21:06.763 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Creating new user: test@example.com
+2026-04-26 20:21:06.763 [main] ERROR by.matusevich.user_service.service.UserServiceImpl - Failed to create user: Email test@example.com is already registered
+2026-04-26 20:21:06.770 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Deleting user with ID: 1
+2026-04-26 20:21:06.770 [main] WARN  by.matusevich.user_service.service.UserServiceImpl - User not found for deletion: 1
+2026-04-26 20:21:06.783 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Retrieved 3 users
+2026-04-26 20:21:06.788 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Average age: 30.0
+2026-04-26 20:22:22.077 [main] INFO  by.matusevich.user_service.config.HibernateUtil - Initializing Hibernate SessionFactory...
+2026-04-26 20:22:22.174 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 5.6.15.Final
+2026-04-26 20:22:22.751 [main] INFO  org.hibernate.annotations.common.Version - HCANN000001: Hibernate Commons Annotations {5.1.2.Final}
+2026-04-26 20:22:22.903 [main] WARN  org.hibernate.orm.connections.pooling - HHH10001002: Using Hibernate built-in connection pool (not for production use!)
+2026-04-26 20:22:22.910 [main] INFO  org.hibernate.orm.connections.pooling - HHH10001005: using driver [org.postgresql.Driver] at URL [jdbc:postgresql://localhost:5432/User_Service]
+2026-04-26 20:22:22.911 [main] INFO  org.hibernate.orm.connections.pooling - HHH10001001: Connection properties: {password=****, release_mode=after_transaction, user=postgres}
+2026-04-26 20:22:22.911 [main] INFO  org.hibernate.orm.connections.pooling - HHH10001003: Autocommit mode: false
+2026-04-26 20:22:22.915 [main] INFO  org.hibernate.engine.jdbc.connections.internal.DriverManagerConnectionProviderImpl - HHH000115: Hibernate connection pool size: 10 (min=1)
+2026-04-26 20:22:23.190 [main] INFO  org.hibernate.dialect.Dialect - HHH000400: Using dialect: org.hibernate.dialect.PostgreSQL10Dialect
+2026-04-26 20:22:23.378 [main] WARN  org.hibernate.orm.deprecation - HHH90000023: Encountered use of deprecated Connection handling settings [hibernate.connection.acquisition_mode]or [hibernate.connection.release_mode]; use [hibernate.connection.handling_mode] instead
+2026-04-26 20:22:23.843 [main] INFO  org.hibernate.orm.connections.access - HHH10001501: Connection obtained from JdbcConnectionAccess [org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator$ConnectionProviderJdbcConnectionAccess@4b969bd9] for (non-JTA) DDL execution was not in auto-commit mode; the Connection 'local transaction' will be committed and the Connection will be set into auto-commit mode.
+2026-04-26 20:22:23.884 [main] INFO  by.matusevich.user_service.config.HibernateUtil - Hibernate SessionFactory created successfully
+2026-04-26 20:22:23.884 [main] INFO  by.matusevich.user_service.config.HibernateUtil - Closing Hibernate SessionFactory...
+2026-04-26 20:22:23.885 [main] INFO  org.hibernate.orm.connections.pooling - HHH10001008: Cleaning up connection pool [jdbc:postgresql://localhost:5432/User_Service]
+2026-04-26 20:22:23.885 [main] INFO  by.matusevich.user_service.config.HibernateUtil - Hibernate SessionFactory closed
+2026-04-26 20:22:24.586 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Retrieved 2 users
+2026-04-26 20:22:24.622 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Updating user with ID: 1
+2026-04-26 20:22:24.626 [main] ERROR by.matusevich.user_service.service.UserServiceImpl - Failed to update user: User with ID 1 does not exist
+2026-04-26 20:22:24.645 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Retrieved 3 users
+2026-04-26 20:22:24.646 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Found 2 adult users out of 3
+2026-04-26 20:22:24.655 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Creating new user: test@example.com
+2026-04-26 20:22:24.656 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - User created successfully with ID: 1
+2026-04-26 20:22:24.685 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Deleting user with ID: 1
+2026-04-26 20:22:24.685 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - User deleted successfully: 1
+2026-04-26 20:22:24.703 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Updating user with ID: 1
+2026-04-26 20:22:24.703 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - User updated successfully: 1
+2026-04-26 20:22:24.710 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Creating new user: test@example.com
+2026-04-26 20:22:24.711 [main] ERROR by.matusevich.user_service.service.UserServiceImpl - Failed to create user: Email test@example.com is already registered
+2026-04-26 20:22:24.717 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Deleting user with ID: 1
+2026-04-26 20:22:24.718 [main] WARN  by.matusevich.user_service.service.UserServiceImpl - User not found for deletion: 1
+2026-04-26 20:22:24.728 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Retrieved 3 users
+2026-04-26 20:22:24.731 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Average age: 30.0
+2026-04-26 20:22:56.757 [main] INFO  by.matusevich.user_service.config.HibernateUtil - Initializing Hibernate SessionFactory...
+2026-04-26 20:22:56.861 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 5.6.15.Final
+2026-04-26 20:22:57.438 [main] INFO  org.hibernate.annotations.common.Version - HCANN000001: Hibernate Commons Annotations {5.1.2.Final}
+2026-04-26 20:22:57.586 [main] WARN  org.hibernate.orm.connections.pooling - HHH10001002: Using Hibernate built-in connection pool (not for production use!)
+2026-04-26 20:22:57.593 [main] INFO  org.hibernate.orm.connections.pooling - HHH10001005: using driver [org.postgresql.Driver] at URL [jdbc:postgresql://localhost:5432/User_Service]
+2026-04-26 20:22:57.593 [main] INFO  org.hibernate.orm.connections.pooling - HHH10001001: Connection properties: {password=****, release_mode=after_transaction, user=postgres}
+2026-04-26 20:22:57.594 [main] INFO  org.hibernate.orm.connections.pooling - HHH10001003: Autocommit mode: false
+2026-04-26 20:22:57.597 [main] INFO  org.hibernate.engine.jdbc.connections.internal.DriverManagerConnectionProviderImpl - HHH000115: Hibernate connection pool size: 10 (min=1)
+2026-04-26 20:22:57.840 [main] INFO  org.hibernate.dialect.Dialect - HHH000400: Using dialect: org.hibernate.dialect.PostgreSQL10Dialect
+2026-04-26 20:22:58.028 [main] WARN  org.hibernate.orm.deprecation - HHH90000023: Encountered use of deprecated Connection handling settings [hibernate.connection.acquisition_mode]or [hibernate.connection.release_mode]; use [hibernate.connection.handling_mode] instead
+2026-04-26 20:22:58.587 [main] INFO  org.hibernate.orm.connections.access - HHH10001501: Connection obtained from JdbcConnectionAccess [org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator$ConnectionProviderJdbcConnectionAccess@4b969bd9] for (non-JTA) DDL execution was not in auto-commit mode; the Connection 'local transaction' will be committed and the Connection will be set into auto-commit mode.
+2026-04-26 20:22:58.624 [main] INFO  by.matusevich.user_service.config.HibernateUtil - Hibernate SessionFactory created successfully
+2026-04-26 20:22:58.624 [main] INFO  by.matusevich.user_service.config.HibernateUtil - Closing Hibernate SessionFactory...
+2026-04-26 20:22:58.625 [main] INFO  org.hibernate.orm.connections.pooling - HHH10001008: Cleaning up connection pool [jdbc:postgresql://localhost:5432/User_Service]
+2026-04-26 20:22:58.625 [main] INFO  by.matusevich.user_service.config.HibernateUtil - Hibernate SessionFactory closed
+2026-04-26 20:22:59.374 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Retrieved 2 users
+2026-04-26 20:22:59.412 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Updating user with ID: 1
+2026-04-26 20:22:59.415 [main] ERROR by.matusevich.user_service.service.UserServiceImpl - Failed to update user: User with ID 1 does not exist
+2026-04-26 20:22:59.438 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Retrieved 3 users
+2026-04-26 20:22:59.439 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Found 2 adult users out of 3
+2026-04-26 20:22:59.445 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Creating new user: test@example.com
+2026-04-26 20:22:59.445 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - User created successfully with ID: 1
+2026-04-26 20:22:59.472 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Deleting user with ID: 1
+2026-04-26 20:22:59.472 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - User deleted successfully: 1
+2026-04-26 20:22:59.492 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Updating user with ID: 1
+2026-04-26 20:22:59.492 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - User updated successfully: 1
+2026-04-26 20:22:59.499 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Creating new user: test@example.com
+2026-04-26 20:22:59.500 [main] ERROR by.matusevich.user_service.service.UserServiceImpl - Failed to create user: Email test@example.com is already registered
+2026-04-26 20:22:59.506 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Deleting user with ID: 1
+2026-04-26 20:22:59.507 [main] WARN  by.matusevich.user_service.service.UserServiceImpl - User not found for deletion: 1
+2026-04-26 20:22:59.518 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Retrieved 3 users
+2026-04-26 20:22:59.522 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Average age: 30.0
+2026-04-26 20:24:50.834 [main] INFO  by.matusevich.user_service.config.HibernateUtil - Initializing Hibernate SessionFactory...
+2026-04-26 20:24:50.952 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 5.6.15.Final
+2026-04-26 20:24:51.471 [main] INFO  org.hibernate.annotations.common.Version - HCANN000001: Hibernate Commons Annotations {5.1.2.Final}
+2026-04-26 20:24:51.668 [main] WARN  org.hibernate.orm.connections.pooling - HHH10001002: Using Hibernate built-in connection pool (not for production use!)
+2026-04-26 20:24:51.676 [main] INFO  org.hibernate.orm.connections.pooling - HHH10001005: using driver [org.postgresql.Driver] at URL [jdbc:postgresql://localhost:5432/User_Service]
+2026-04-26 20:24:51.677 [main] INFO  org.hibernate.orm.connections.pooling - HHH10001001: Connection properties: {password=****, release_mode=after_transaction, user=postgres}
+2026-04-26 20:24:51.677 [main] INFO  org.hibernate.orm.connections.pooling - HHH10001003: Autocommit mode: false
+2026-04-26 20:24:51.683 [main] INFO  org.hibernate.engine.jdbc.connections.internal.DriverManagerConnectionProviderImpl - HHH000115: Hibernate connection pool size: 10 (min=1)
+2026-04-26 20:24:51.956 [main] INFO  org.hibernate.dialect.Dialect - HHH000400: Using dialect: org.hibernate.dialect.PostgreSQL10Dialect
+2026-04-26 20:24:52.166 [main] WARN  org.hibernate.orm.deprecation - HHH90000023: Encountered use of deprecated Connection handling settings [hibernate.connection.acquisition_mode]or [hibernate.connection.release_mode]; use [hibernate.connection.handling_mode] instead
+2026-04-26 20:24:52.640 [main] INFO  org.hibernate.orm.connections.access - HHH10001501: Connection obtained from JdbcConnectionAccess [org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator$ConnectionProviderJdbcConnectionAccess@219505d9] for (non-JTA) DDL execution was not in auto-commit mode; the Connection 'local transaction' will be committed and the Connection will be set into auto-commit mode.
+2026-04-26 20:24:52.682 [main] INFO  by.matusevich.user_service.config.HibernateUtil - Hibernate SessionFactory created successfully
+2026-04-26 20:24:52.683 [main] INFO  by.matusevich.user_service.config.HibernateUtil - Closing Hibernate SessionFactory...
+2026-04-26 20:24:52.683 [main] INFO  org.hibernate.orm.connections.pooling - HHH10001008: Cleaning up connection pool [jdbc:postgresql://localhost:5432/User_Service]
+2026-04-26 20:24:52.684 [main] INFO  by.matusevich.user_service.config.HibernateUtil - Hibernate SessionFactory closed
+2026-04-26 20:24:53.439 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Retrieved 2 users
+2026-04-26 20:24:53.486 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Updating user with ID: 1
+2026-04-26 20:24:53.488 [main] ERROR by.matusevich.user_service.service.UserServiceImpl - Failed to update user: User with ID 1 does not exist
+2026-04-26 20:24:53.511 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Retrieved 3 users
+2026-04-26 20:24:53.512 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Found 2 adult users out of 3
+2026-04-26 20:24:53.518 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Creating new user: test@example.com
+2026-04-26 20:24:53.518 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - User created successfully with ID: 1
+2026-04-26 20:24:53.548 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Deleting user with ID: 1
+2026-04-26 20:24:53.549 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - User deleted successfully: 1
+2026-04-26 20:24:53.576 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Updating user with ID: 1
+2026-04-26 20:24:53.577 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - User updated successfully: 1
+2026-04-26 20:24:53.584 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Creating new user: test@example.com
+2026-04-26 20:24:53.585 [main] ERROR by.matusevich.user_service.service.UserServiceImpl - Failed to create user: Email test@example.com is already registered
+2026-04-26 20:24:53.590 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Deleting user with ID: 1
+2026-04-26 20:24:53.591 [main] WARN  by.matusevich.user_service.service.UserServiceImpl - User not found for deletion: 1
+2026-04-26 20:24:53.604 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Retrieved 3 users
+2026-04-26 20:24:53.608 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Average age: 30.0
+2026-04-26 20:26:16.684 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Retrieved 2 users
+2026-04-26 20:26:16.724 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Updating user with ID: 1
+2026-04-26 20:26:16.726 [main] ERROR by.matusevich.user_service.service.UserServiceImpl - Failed to update user: User with ID 1 does not exist
+2026-04-26 20:26:16.741 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Retrieved 3 users
+2026-04-26 20:26:16.742 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Found 2 adult users out of 3
+2026-04-26 20:26:16.748 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Creating new user: test@example.com
+2026-04-26 20:26:16.749 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - User created successfully with ID: 1
+2026-04-26 20:26:16.770 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Deleting user with ID: 1
+2026-04-26 20:26:16.771 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - User deleted successfully: 1
+2026-04-26 20:26:16.786 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Updating user with ID: 1
+2026-04-26 20:26:16.787 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - User updated successfully: 1
+2026-04-26 20:26:16.793 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Creating new user: test@example.com
+2026-04-26 20:26:16.794 [main] ERROR by.matusevich.user_service.service.UserServiceImpl - Failed to create user: Email test@example.com is already registered
+2026-04-26 20:26:16.798 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Deleting user with ID: 1
+2026-04-26 20:26:16.798 [main] WARN  by.matusevich.user_service.service.UserServiceImpl - User not found for deletion: 1
+2026-04-26 20:26:16.807 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Retrieved 3 users
+2026-04-26 20:26:16.809 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Average age: 30.0
+2026-04-26 20:40:39.639 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Retrieved 2 users
+2026-04-26 20:40:39.681 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Updating user with ID: 1
+2026-04-26 20:40:39.683 [main] ERROR by.matusevich.user_service.service.UserServiceImpl - Failed to update user: User with ID 1 does not exist
+2026-04-26 20:40:39.696 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Retrieved 3 users
+2026-04-26 20:40:39.697 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Found 2 adult users out of 3
+2026-04-26 20:40:39.704 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Creating new user: test@example.com
+2026-04-26 20:40:39.705 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - User created successfully with ID: 1
+2026-04-26 20:40:39.727 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Deleting user with ID: 1
+2026-04-26 20:40:39.728 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - User deleted successfully: 1
+2026-04-26 20:40:39.746 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Updating user with ID: 1
+2026-04-26 20:40:39.747 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - User updated successfully: 1
+2026-04-26 20:40:39.751 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Creating new user: test@example.com
+2026-04-26 20:40:39.752 [main] ERROR by.matusevich.user_service.service.UserServiceImpl - Failed to create user: Email test@example.com is already registered
+2026-04-26 20:40:39.755 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Deleting user with ID: 1
+2026-04-26 20:40:39.755 [main] WARN  by.matusevich.user_service.service.UserServiceImpl - User not found for deletion: 1
+2026-04-26 20:40:39.762 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Retrieved 3 users
+2026-04-26 20:40:39.765 [main] INFO  by.matusevich.user_service.service.UserServiceImpl - Average age: 30.0
