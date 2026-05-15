@@ -1,0 +1,44 @@
+spring:
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${MAIL_USERNAME:test@example.com}
+    password: ${MAIL_PASSWORD:password}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+    protocol: smtp
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: notification-group
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      auto-offset-reset: earliest
+    listener:
+      missing-topics-fatal: false
+
+server:
+  port: 8081
+
+kafka:
+  topic:
+    user-events: user-events
+
+mail:
+  from:
+    address: noreply@yoursite.com
+
+app:
+  site:
+    url: yoursite.com
+
+logging:
+  level:
+    by.matusevich.notification_service: DEBUG
+    org.springframework.kafka: INFO
+    org.springframework.mail: DEBUG
