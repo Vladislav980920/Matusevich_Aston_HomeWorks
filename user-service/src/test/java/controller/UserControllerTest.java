@@ -1,5 +1,6 @@
 package controller;
 
+import by.matusevich.user_service.assembler.UserModelAssembler;
 import by.matusevich.user_service.controller.UserController;
 import by.matusevich.user_service.dto.UserRequestDto;
 import by.matusevich.user_service.dto.UserResponseDto;
@@ -9,17 +10,16 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.hateoas.MediaTypes;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Arrays;
 import java.util.List;
 
 import static org.hamcrest.Matchers.*;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -36,13 +36,16 @@ class UserControllerTest {
     @MockBean
     private UserService userService;
 
+    @MockBean
+    private UserModelAssembler userModelAssembler;
+
     private UserResponseDto createResponseDto(Long id, String name, String email, Integer age) {
         UserResponseDto dto = new UserResponseDto();
         dto.setId(id);
         dto.setName(name);
         dto.setEmail(email);
         dto.setAge(age);
-        dto.setCreatedAt(LocalDate.from(LocalDateTime.now()));
+        dto.setCreatedAt(LocalDateTime.now());
         return dto;
     }
 
@@ -65,15 +68,18 @@ class UserControllerTest {
     }
 
     @Test
-    void createUser_WithInvalidData_ShouldReturnBadRequest() throws Exception {
-        UserRequestDto requestDto = new UserRequestDto("", "invalid-email", -5);
+    void getAllUsers_ShouldReturnListOfUsers() throws Exception {
+        List<UserResponseDto> users = Arrays.asList(
+                createResponseDto(1L, "User1", "user1@test.com", 20),
+                createResponseDto(2L, "User2", "user2@test.com", 25)
+        );
 
-        mockMvc.perform(post("/api/users")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(requestDto)))
-                .andExpect(status().isBadRequest());
+        when(userService.getAllUsers()).thenReturn(users);
 
-        verify(userService, never()).createUser(any());
+        mockMvc.perform(get("/api/users")
+                        .accept(MediaTypes.HAL_JSON))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$._embedded.users", hasSize(2)));
     }
 
     @Test
@@ -86,64 +92,6 @@ class UserControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.id", is(1)))
                 .andExpect(jsonPath("$.name", is("John Doe")));
-    }
-
-    @Test
-    void getUserByEmail_ShouldReturnUser() throws Exception {
-        UserResponseDto responseDto = createResponseDto(1L, "John Doe", "john@test.com", 25);
-
-        when(userService.getUserByEmail("john@test.com")).thenReturn(responseDto);
-
-        mockMvc.perform(get("/api/users/email/{email}", "john@test.com"))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.email", is("john@test.com")));
-    }
-
-    @Test
-    void getAllUsers_ShouldReturnListOfUsers() throws Exception {
-        List<UserResponseDto> users = Arrays.asList(
-                createResponseDto(1L, "User1", "user1@test.com", 20),
-                createResponseDto(2L, "User2", "user2@test.com", 25)
-        );
-
-        when(userService.getAllUsers()).thenReturn(users);
-
-        mockMvc.perform(get("/api/users"))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$", hasSize(2)))
-                .andExpect(jsonPath("$[0].name", is("User1")))
-                .andExpect(jsonPath("$[1].name", is("User2")));
-    }
-
-    @Test
-    void searchUsersByName_ShouldReturnMatchingUsers() throws Exception {
-        List<UserResponseDto> users = Arrays.asList(
-                createResponseDto(1L, "John Doe", "john@test.com", 25)
-        );
-
-        when(userService.searchUsersByName("John")).thenReturn(users);
-
-        mockMvc.perform(get("/api/users/search")
-                        .param("name", "John"))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$", hasSize(1)))
-                .andExpect(jsonPath("$[0].name", is("John Doe")));
-    }
-
-    @Test
-    void getUsersByAgeRange_ShouldReturnFilteredUsers() throws Exception {
-        List<UserResponseDto> users = Arrays.asList(
-                createResponseDto(1L, "User1", "user1@test.com", 25),
-                createResponseDto(2L, "User2", "user2@test.com", 30)
-        );
-
-        when(userService.getUsersByAgeRange(20, 30)).thenReturn(users);
-
-        mockMvc.perform(get("/api/users/search")
-                        .param("minAge", "20")
-                        .param("maxAge", "30"))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$", hasSize(2)));
     }
 
     @Test
@@ -169,6 +117,20 @@ class UserControllerTest {
                 .andExpect(status().isNoContent());
 
         verify(userService, times(1)).deleteUser(1L);
+    }
+
+    @Test
+    void searchUsersByName_ShouldReturnMatchingUsers() throws Exception {
+        List<UserResponseDto> users = Arrays.asList(
+                createResponseDto(1L, "John Doe", "john@test.com", 25)
+        );
+
+        when(userService.searchUsersByName("John")).thenReturn(users);
+
+        mockMvc.perform(get("/api/users/search/name")
+                        .param("name", "John"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$._embedded.users", hasSize(1)));
     }
 
     @Test

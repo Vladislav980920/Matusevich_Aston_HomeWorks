@@ -1,10 +1,12 @@
 spring:
+  # Database Configuration
   datasource:
     url: jdbc:postgresql://localhost:5432/User_Service
     username: postgres
     password: 1234
     driver-class-name: org.postgresql.Driver
 
+  # JPA Configuration
   jpa:
     hibernate:
       ddl-auto: update
@@ -13,6 +15,8 @@ spring:
       hibernate:
         dialect: org.hibernate.dialect.PostgreSQL10Dialect
         format_sql: true
+
+  # Kafka Configuration
   kafka:
     bootstrap-servers: localhost:9092
     producer:
@@ -21,9 +25,45 @@ spring:
       properties:
         spring.json.type.mapping: user-event:by.matusevich.user_service.dto.UserEvent
 
+# Server Configuration
 server:
   port: 8080
+
+# Swagger/OpenAPI Configuration
+springdoc:
+  api-docs:
+    path: /api-docs
+    enabled: true
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+    operations-sorter: method
+    tags-sorter: alpha
+    try-it-out-enabled: true
+    filter: true
+    display-request-duration: true
+  show-actuator: false
+  packages-to-scan: by.matusevich.user_service.controller
+  paths-to-match: /api/**
+
+# Application Information
+info:
+  app:
+    name: User Service API
+    description: REST API для управления пользователями с поддержкой HATEOAS
+    version: 1.0.0
+
+# Kafka Topics
+kafka:
+  topic:
+    user-events: user-events
+
+# Logging Configuration
 logging:
   level:
-    by.matusevich.user_service: debug
-    org.springframework.web: info
+    by.matusevich.user_service: DEBUG
+    org.springframework.web: INFO
+    org.springframework.kafka: INFO
+    org.springdoc: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
