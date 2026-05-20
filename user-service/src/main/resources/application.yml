@@ -1,12 +1,13 @@
 spring:
-  # Database Configuration
+  application:
+    name: user-service
+  config:
+    import: optional:configserver:http://configuser:configpassword@localhost:8888
   datasource:
     url: jdbc:postgresql://localhost:5432/User_Service
     username: postgres
     password: 1234
     driver-class-name: org.postgresql.Driver
-
-  # JPA Configuration
   jpa:
     hibernate:
       ddl-auto: update
@@ -15,55 +16,47 @@ spring:
       hibernate:
         dialect: org.hibernate.dialect.PostgreSQL10Dialect
         format_sql: true
-
-  # Kafka Configuration
   kafka:
     bootstrap-servers: localhost:9092
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.apache.kafka.common.serialization.StringSerializer
-      properties:
-        spring.json.type.mapping: user-event:by.matusevich.user_service.dto.UserEvent
 
-# Server Configuration
 server:
-  port: 8080
+  port: 8082
 
-# Swagger/OpenAPI Configuration
-springdoc:
-  api-docs:
-    path: /api-docs
-    enabled: true
-  swagger-ui:
-    path: /swagger-ui.html
-    enabled: true
-    operations-sorter: method
-    tags-sorter: alpha
-    try-it-out-enabled: true
-    filter: true
-    display-request-duration: true
-  show-actuator: false
-  packages-to-scan: by.matusevich.user_service.controller
-  paths-to-match: /api/**
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    fetch-registry: true
+    register-with-eureka: true
+  instance:
+    prefer-ip-address: true
+    instance-id: ${spring.application.name}:${random.value}
 
-# Application Information
-info:
-  app:
-    name: User Service API
-    description: REST API для управления пользователями с поддержкой HATEOAS
-    version: 1.0.0
+resilience4j:
+  circuitbreaker:
+    instances:
+      user-service:
+        register-health-indicator: true
+        sliding-window-size: 10
+        failure-rate-threshold: 50
 
-# Kafka Topics
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,circuitbreakers
+  health:
+    circuitbreakers:
+      enabled: true
+
 kafka:
   topic:
     user-events: user-events
 
-# Logging Configuration
 logging:
   level:
     by.matusevich.user_service: DEBUG
-    org.springframework.web: INFO
-    org.springframework.kafka: INFO
-    org.springdoc: INFO
-  pattern:
-    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+    org.springframework.cloud: INFO

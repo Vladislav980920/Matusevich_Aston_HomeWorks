@@ -1,4 +1,8 @@
 spring:
+  application:
+    name: notification-service
+  config:
+    import: optional:configserver:http://configuser:configpassword@localhost:8888
   mail:
     host: smtp.gmail.com
     port: 587
@@ -10,8 +14,6 @@ spring:
           auth: true
           starttls:
             enable: true
-    protocol: smtp
-
   kafka:
     bootstrap-servers: localhost:9092
     consumer:
@@ -19,19 +21,23 @@ spring:
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
       value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
       auto-offset-reset: earliest
-    listener:
-      missing-topics-fatal: false
 
 server:
-  port: 8081
+  port: 8083
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    fetch-registry: true
+    register-with-eureka: true
+  instance:
+    prefer-ip-address: true
+    instance-id: ${spring.application.name}:${random.value}
 
 kafka:
   topic:
     user-events: user-events
-
-mail:
-  from:
-    address: noreply@yoursite.com
 
 app:
   site:
@@ -40,5 +46,4 @@ app:
 logging:
   level:
     by.matusevich.notification_service: DEBUG
-    org.springframework.kafka: INFO
-    org.springframework.mail: DEBUG
+    org.springframework.cloud: INFO
