@@ -14,10 +14,10 @@ public class EmailService {
 
     private final JavaMailSender mailSender;
 
-    @Value("${mail.from.address}")
+    @Value("${spring.mail.from:noreply@yoursite.com}")
     private String fromAddress;
 
-    @Value("${app.site.url}")
+    @Value("${app.site.url:yoursite.com}")
     private String siteUrl;
 
     public void sendAccountCreatedEmail(String toEmail, String userName) {

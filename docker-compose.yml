@@ -1,73 +1,6 @@
 version: '3.8'
 
 services:
-  # Config Server
-  config-server:
-    build: ./config-server
-    container_name: config-server
-    ports:
-      - "8888:8888"
-    networks:
-      - microservices-network
-
-  # Eureka Server
-  eureka-server:
-    build: ./eureka-server
-    container_name: eureka-server
-    ports:
-      - "8761:8761"
-    depends_on:
-      - config-server
-    networks:
-      - microservices-network
-
-  # API Gateway
-  api-gateway:
-    build: ./api-gateway
-    container_name: api-gateway
-    ports:
-      - "8080:8080"
-    depends_on:
-      - eureka-server
-      - config-server
-    environment:
-      - SPRING_PROFILES_ACTIVE=docker
-    networks:
-      - microservices-network
-
-  # User Service
-  user-service:
-    build: ./user-service
-    container_name: user-service
-    ports:
-      - "8082:8082"
-    depends_on:
-      - eureka-server
-      - config-server
-      - postgres-user
-      - kafka
-    environment:
-      - SPRING_PROFILES_ACTIVE=docker
-      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres-user:5432/User_Service
-    networks:
-      - microservices-network
-
-  # Notification Service
-  notification-service:
-    build: ./notification-service
-    container_name: notification-service
-    ports:
-      - "8083:8083"
-    depends_on:
-      - eureka-server
-      - config-server
-      - kafka
-    environment:
-      - SPRING_PROFILES_ACTIVE=docker
-    networks:
-      - microservices-network
-
-  # PostgreSQL
   postgres-user:
     image: postgres:15
     container_name: postgres-user
@@ -79,24 +12,22 @@ services:
       - "5432:5432"
     volumes:
       - postgres-data:/var/lib/postgresql/data
+      - ./init-scripts:/docker-entrypoint-initdb.d
     networks:
       - microservices-network
 
-  # Zookeeper
   zookeeper:
-    image: confluentinc/cp-zookeeper:latest
+    image: bitnami/zookeeper:3.8
     container_name: zookeeper
     environment:
-      ZOOKEEPER_CLIENT_PORT: 2181
-      ZOOKEEPER_TICK_TIME: 2000
+      ALLOW_ANONYMOUS_LOGIN: "yes"
     ports:
       - "2181:2181"
     networks:
       - microservices-network
 
-  # Kafka
   kafka:
-    image: confluentinc/cp-kafka:latest
+    image: bitnami/kafka:3.4
     container_name: kafka
     depends_on:
       - zookeeper
@@ -104,9 +35,71 @@ services:
       KAFKA_BROKER_ID: 1
       KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
       KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      ALLOW_PLAINTEXT_LISTENER: "yes"
     ports:
       - "9092:9092"
+    networks:
+      - microservices-network
+
+  eureka-server:
+    build: ./eureka-server
+    container_name: eureka-server
+    ports:
+      - "8761:8761"
+    networks:
+      - microservices-network
+
+  config-server:
+    build: ./config-server
+    container_name: config-server
+    ports:
+      - "8888:8888"
+    depends_on:
+      - eureka-server
+    environment:
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:8761/eureka/
+    networks:
+      - microservices-network
+
+  api-gateway:
+    build: ./api-gateway
+    container_name: api-gateway
+    ports:
+      - "8080:8080"
+    depends_on:
+      - eureka-server
+    environment:
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:8761/eureka/
+    networks:
+      - microservices-network
+
+  user-service:
+    build: ./user-service
+    container_name: user-service
+    ports:
+      - "8082:8082"
+    depends_on:
+      - eureka-server
+      - postgres-user
+    environment:
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:8761/eureka/
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres-user:5432/User_Service
+      - SPRING_KAFKA_BOOTSTRAP_SERVERS=localhost:9092
+    networks:
+      - microservices-network
+
+  notification-service:
+    build: ./notification-service
+    container_name: notification-service
+    ports:
+      - "8083:8083"
+    depends_on:
+      - eureka-server
+    environment:
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:8761/eureka/
+      - SPRING_KAFKA_BOOTSTRAP_SERVERS=localhost:9092
     networks:
       - microservices-network
 

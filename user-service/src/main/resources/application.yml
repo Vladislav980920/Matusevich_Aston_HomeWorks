@@ -1,10 +1,19 @@
+server:
+  port: 8082
+
 spring:
   application:
     name: user-service
   config:
-    import: optional:configserver:http://configuser:configpassword@localhost:8888
+    import: optional:configserver:http://config-server:8888
+  cloud:
+    config:
+      uri: http://config-server:8888
+      username: configuser
+      password: configpassword
+      fail-fast: false
   datasource:
-    url: jdbc:postgresql://localhost:5432/User_Service
+    url: jdbc:postgresql://postgres-user:5432/User_Service
     username: postgres
     password: 1234
     driver-class-name: org.postgresql.Driver
@@ -12,45 +21,17 @@ spring:
     hibernate:
       ddl-auto: update
     show-sql: true
-    properties:
-      hibernate:
-        dialect: org.hibernate.dialect.PostgreSQL10Dialect
-        format_sql: true
   kafka:
-    bootstrap-servers: localhost:9092
-    producer:
-      key-serializer: org.apache.kafka.common.serialization.StringSerializer
-      value-serializer: org.apache.kafka.common.serialization.StringSerializer
-
-server:
-  port: 8082
+    bootstrap-servers: kafka:9092
 
 eureka:
   client:
     service-url:
-      defaultZone: http://localhost:8761/eureka/
-    fetch-registry: true
+      defaultZone: http://eureka-server:8761/eureka/
     register-with-eureka: true
+    fetch-registry: true
   instance:
     prefer-ip-address: true
-    instance-id: ${spring.application.name}:${random.value}
-
-resilience4j:
-  circuitbreaker:
-    instances:
-      user-service:
-        register-health-indicator: true
-        sliding-window-size: 10
-        failure-rate-threshold: 50
-
-management:
-  endpoints:
-    web:
-      exposure:
-        include: health,info,circuitbreakers
-  health:
-    circuitbreakers:
-      enabled: true
 
 kafka:
   topic:
@@ -59,4 +40,3 @@ kafka:
 logging:
   level:
     by.matusevich.user_service: DEBUG
-    org.springframework.cloud: INFO

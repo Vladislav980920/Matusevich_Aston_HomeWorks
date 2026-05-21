@@ -23,7 +23,7 @@ public class UserMapperManual {
         dto.setName(user.getName());
         dto.setEmail(user.getEmail());
         dto.setAge(user.getAge());
-        dto.setCreatedAt(LocalDate.from(user.getCreatedAt()));
+        dto.setCreatedAt(LocalDateTime.from(user.getCreatedAt()));
 
         return dto;
     }
